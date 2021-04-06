@@ -2,11 +2,29 @@ This document is incomplete. See the [test plugin in the repository](https://git
 
 In Torch, plugins are packages of code and assets that extend its functionality. Plugins can register and consume services using the [standard .NET dependency injection system](https://docs.microsoft.com/en-us/dotnet/core/extensions/dependency-injection).
 
+## Plugin package format
+Plugin packages should match the following file structure:
+```
+bin/
+content/
+plugin.yaml
+```
+
+### bin/
+The location for compiled code to be loaded by Torch.
+
+### content/
+Non-code assets. This would include content like default configuration files or other serialized data.
+
+### plugin.yaml
+A [plugin specification file](#plugin-specification-file).
+
 ## Plugin specification file
 Example:
 ```yaml
 id: my-plugin
 version: 1.2.3-beta
+entry: MyPlugin.dll
 requires:
   - some-other-plugin
   - another-plugin >=1.0.0
@@ -16,7 +34,10 @@ requires:
 The ID of the plugin. This must be an alphanumeric and hyphenated string (allowed characters a-z, A-Z, 0-9, -)
 
 ### version
-The version of the plugin. This must follow the [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) specification. 
+The version of the plugin. This must follow the [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) specification.
+
+### entry
+The name of a .NET DLL file in the plugin's `bin/` folder containing a `Plugin` subclass for Torch to activate.
 
 ### requires
 A list of plugins that this plugin depends on to function. Values may be a plugin ID alone or a plugin ID with an allowed version range in the format `plugin-id plugin-version` where `plugin-version` is a version range conforming to the [node-semver range specification](https://github.com/npm/node-semver#ranges).
