@@ -24,6 +24,8 @@ Example:
 ```yaml
 id: my-plugin
 version: 1.2.3-beta
+author: Jimmacle
+website: https://github.com/apeira/Torch
 entry: MyPlugin.dll
 requires:
   - some-other-plugin
@@ -36,8 +38,14 @@ The ID of the plugin. This must be an alphanumeric and hyphenated string (allowe
 ### version
 The version of the plugin. This must follow the [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) specification.
 
+### author
+The author of the plugin.
+
+### website (optional)
+A website with additional information about the plugin. This could be source code, a forum post, etc.
+
 ### entry
 The name of a .NET DLL file in the plugin's `bin/` folder containing a `Plugin` subclass for Torch to activate.
 
-### requires
+### requires (optional)
 A list of plugins that this plugin depends on to function. Values may be a plugin ID alone or a plugin ID with an allowed version range in the format `plugin-id plugin-version` where `plugin-version` is a version range conforming to the [node-semver range specification](https://github.com/npm/node-semver#ranges).
