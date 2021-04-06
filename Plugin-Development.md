@@ -24,7 +24,9 @@ Example:
 ```yaml
 id: my-plugin
 version: 1.2.3-beta
+name: My Plugin
 author: Jimmacle
+desc: A plugin that does some stuff.
 website: https://github.com/apeira/Torch
 entry: MyPlugin.dll
 requires:
@@ -38,8 +40,14 @@ The ID of the plugin. This must be an alphanumeric and hyphenated string (allowe
 ### version
 The version of the plugin. This must follow the [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) specification.
 
+### name
+A friendly name for the plugin. Should approximate the plugin ID.
+
 ### author
 The author of the plugin.
+
+### desc
+A short description of what the plugin does.
 
 ### website (optional)
 A website with additional information about the plugin. This could be source code, a forum post, etc.
