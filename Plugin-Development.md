@@ -14,7 +14,7 @@ plugin.yaml
 The location for compiled code to be loaded by Torch.
 
 ### content/
-Non-code assets. This would include content like default configuration files or other serialized data.
+Read-only non-code assets. This would include content like default configuration files or other serialized data.
 
 ### plugin.yaml
 A [plugin specification file](#plugin-specification-file).
