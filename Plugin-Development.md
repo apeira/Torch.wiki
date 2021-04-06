@@ -40,8 +40,8 @@ The ID of the plugin. This must be an alphanumeric and hyphenated string (allowe
 ### version
 The version of the plugin. This must follow the [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) specification.
 
-### name
-A friendly name for the plugin. Should approximate the plugin ID.
+### name (optional)
+A friendly name for the plugin. Should approximate the plugin ID. If omitted, defaults to the plugin ID.
 
 ### author
 The author of the plugin.
