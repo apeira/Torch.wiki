@@ -32,6 +32,10 @@ entry: MyPlugin.dll
 requires:
   - some-other-plugin
   - another-plugin >=1.0.0
+conflicts:
+  - a-conflicting-plugin
+load-after:
+  - a-soft-dependency
 ```
 
 ### id
@@ -57,3 +61,9 @@ The name of a .NET DLL file in the plugin's `bin/` folder containing a `Plugin` 
 
 ### requires (optional)
 A list of plugins that this plugin depends on to function. Values may be a plugin ID alone or a plugin ID with an allowed version range in the format `plugin-id plugin-version` where `plugin-version` is a version range conforming to the [node-semver range specification](https://github.com/npm/node-semver#ranges).
+
+### conflicts (optional)
+A list of plugins that are incompatible with this plugin. Format is identical to the `requires` section.
+
+### load-after (optional)
+A list of plugin IDs that should be loaded before this plugin. This enables "soft" dependencies that aren't required to be installed but need to be loaded first if they are present.
