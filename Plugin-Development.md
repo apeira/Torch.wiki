@@ -28,7 +28,7 @@ name: My Plugin
 author: Jimmacle
 desc: A plugin that does some stuff.
 website: https://github.com/apeira/Torch
-entry: MyPlugin.dll
+entryPoint: MyPlugin.dll
 requires:
   - some-other-plugin
   - another-plugin >=1.0.0
@@ -56,7 +56,7 @@ A short description of what the plugin does.
 ### website (optional)
 A website with additional information about the plugin. This could be source code, a forum post, etc.
 
-### entry
+### entryPoint
 The name of a .NET DLL file in the plugin's `bin/` folder containing a `Plugin` subclass for Torch to activate.
 
 ### requires (optional)
